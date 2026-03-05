@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thoorigai Product | Luxuriate your health. Carry your health.</title>
+  <meta name="description" content="Thoorigai Product store demo: healthy mixes, millet brownies, millet juices. Cart + checkout UI." />
+
+  <style>
+    :root{
+      --bg:#0b0b12; --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.68); --muted2:rgba(255,255,255,.52);
+      --stroke:rgba(255,255,255,.12); --panel:rgba(255,255,255,.06);
+      --a:#6ee7ff; --b:#a78bfa; --c:#34d399;
+      --r:18px; --r2:26px; --shadow:0 18px 50px rgba(0,0,0,.55);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(110,231,255,.18), transparent 60%),
+        radial-gradient(1000px 650px at 100% 0%, rgba(167,139,250,.18), transparent 60%),
+        radial-gradient(900px 650px at 40% 110%, rgba(52,211,153,.12), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max), calc(100% - 32px)); margin:0 auto;}
+    .announcement{
+      text-align:center; padding:10px 12px;
+      background:linear-gradient(90deg, rgba(110,231,255,.18), rgba(167,139,250,.18), rgba(52,211,153,.14));
+      border-bottom:1px solid var(--stroke);
+      font-size:13px;
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:blur(14px);
+      background:rgba(11,11,18,.55);
+      border-bottom:1px solid var(--stroke);
+    }
+    .headerRow{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0;}
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:44px;height:44px;border-radius:16px;
+      background:linear-gradient(135deg, rgba(110,231,255,.9), rgba(167,139,250,.9), rgba(52,211,153,.9));
+      display:grid; place-items:center;
+      color:#0b0b12; font-weight:900;
+      box-shadow:0 16px 35px rgba(0,0,0,.45);
+    }
+    .brandName{font-weight:900}
+    .tagline{font-size:12px;color:var(--muted); margin-top:2px}
+    nav{display:flex; gap:16px;}
+    nav a{font-size:14px;color:var(--muted); padding:8px 10px; border-radius:12px; transition:180ms ease;}
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text);}
+    .actions{display:flex; gap:10px; align-items:center;}
+    .btn, .iconBtn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius:16px;
+      padding:10px 12px;
+      cursor:pointer;
+      transition:180ms ease;
+      font-weight:800;
+    }
+    .btn:hover, .iconBtn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10);}
+    .btnPrimary{
+      border:1px solid rgba(110,231,255,.32);
+      background:linear-gradient(135deg, rgba(110,231,255,.20), rgba(167,139,250,.18), rgba(52,211,153,.16));
+      box-shadow:var(--shadow);
+    }
+    .badge{
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:22px;height:22px; border-radius:999px;
+      background:rgba(52,211,153,.18);
+      border:1px solid rgba(52,211,153,.30);
+      font-size:12px; padding:0 7px; margin-left:8px;
+    }
+
+    .hero{padding:30px 0 10px;}
+    .heroGrid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:center;}
+    h1{margin:0 0 12px; font-size:clamp(30px, 3.1vw, 52px); line-height:1.08; letter-spacing:-.4px;}
+    .glow{background:linear-gradient(90deg,var(--a),var(--b),var(--c)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+    .sub{color:var(--muted); font-size:16px; line-height:1.6; margin:0 0 18px;}
+    .cta{display:flex; gap:12px; flex-wrap:wrap;}
+    .trust{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+    .pillCard{border:1px solid var(--stroke); background:rgba(255,255,255,.05); padding:10px 12px; border-radius:14px; color:var(--muted); font-size:13px;}
+    .heroCard{
+      border-radius:var(--r2);
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.03);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      padding:18px;
+      min-height:280px;
+      display:grid;
+      align-content:center;
+      gap:10px;
+    }
+    .heroCardTitle{font-weight:900; font-size:18px;}
+    .heroCardBig{
+      font-weight:900;
+      font-size:32px;
+      line-height:1.1;
+      background:linear-gradient(90deg,var(--a),var(--b),var(--c));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+
+    .section{padding:34px 0;}
+    .soft{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border-top:1px solid rgba(255,255,255,.08);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .head{display:flex; justify-content:space-between; align-items:flex-end; gap:14px; margin-bottom:16px;}
+    h2{margin:0; font-size:24px;}
+    .desc{margin:8px 0 0; color:var(--muted); max-width:780px;}
+    .controls{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;}
+    .input{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      outline:none;
+      min-width:220px;
+    }
+
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+    .card{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      border-radius:var(--r2);
+      overflow:hidden;
+      box-shadow:0 14px 35px rgba(0,0,0,.35);
+    }
+    .media{
+      height:210px; display:grid; place-items:center;
+      background:
+        radial-gradient(380px 240px at 30% 20%, rgba(110,231,255,.18), transparent 60%),
+        radial-gradient(300px 220px at 90% 30%, rgba(167,139,250,.16), transparent 60%),
+        radial-gradient(360px 260px at 50% 120%, rgba(52,211,153,.12), transparent 60%),
+        rgba(255,255,255,.03);
+      perspective:1200px;
+    }
+    .product3d{
+      width:78%; max-width:320px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25);
+      padding:18px;
+      transform-style:preserve-3d;
+      transition:transform 220ms ease, filter 220ms ease;
+      filter:drop-shadow(0 18px 25px rgba(0,0,0,.45));
+      cursor:pointer;
+      text-align:center;
+    }
+    .product3d:hover{transform:rotateX(8deg) rotateY(-12deg) translateZ(8px);}
+    .pName{font-weight:900; font-size:18px;}
+    .pKicker{color:var(--muted2); font-size:12px; text-transform:uppercase; letter-spacing:.3px; margin-bottom:6px;}
+    .body{padding:14px 14px 16px;}
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .price{font-weight:900; font-size:18px;}
+    .tiny{font-size:12px; color:var(--muted2);}
+    .muted{color:var(--muted);}
+    .tagRow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    .tag{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:var(--muted);}
+
+    /* Cart Drawer */
+    .cart{
+      position:fixed; top:0; right:-420px; height:100%;
+      width:400px; max-width:calc(100% - 24px);
+      background:rgba(11,11,18,.82); border-left:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(18px); z-index:50;
+      transition:right 220ms ease; display:flex; flex-direction:column;
+    }
+    .cart.open{right:0;}
+    .cartHead{padding:14px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,.10);}
+    .cartTitle{font-weight:900; font-size:18px;}
+    .cartBody{padding:12px 14px; overflow:auto; flex:1;}
+    .cartItem{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      border-radius:16px;
+      padding:10px;
+      margin-bottom:10px;
+    }
+    .cartItemTop{display:flex; justify-content:space-between; gap:10px;}
+    .cartItemName{font-weight:900; font-size:14px;}
+    .cartItemMeta{color:var(--muted2); font-size:12px;}
+    .qtyRow{display:flex; justify-content:space-between; align-items:center; margin-top:10px;}
+    .qtyInline{display:flex; gap:8px; align-items:center;}
+    .qtyInline button{width:30px;height:30px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;}
+    .cartFoot{padding:14px; border-top:1px solid rgba(255,255,255,.10); background:rgba(0,0,0,.20);}
+    .totalRow{margin-top:10px; font-size:16px;}
+
+    /* Modal */
+    .modal{position:fixed; inset:0; z-index:70; display:none;}
+    .modal.open{display:block;}
+    .overlay{position:absolute; inset:0; background:rgba(0,0,0,.62); backdrop-filter:blur(6px);}
+    .modalCard{
+      position:relative;
+      width:min(980px, calc(100% - 24px));
+      margin:50px auto;
+      border-radius:var(--r2);
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(900px 540px at 10% 0%, rgba(110,231,255,.12), transparent 60%),
+        radial-gradient(900px 540px at 90% 0%, rgba(167,139,250,.12), transparent 60%),
+        rgba(11,11,18,.92);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .modalHead{display:flex; justify-content:space-between; align-items:center; padding:14px; border-bottom:1px solid rgba(255,255,255,.10);}
+    .modalTitle{font-weight:900; font-size:18px;}
+    .modalBody{padding:14px;}
+    .modalGrid{display:grid; grid-template-columns:.95fr 1.05fr; gap:14px;}
+    .stage{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--r2);
+      background:rgba(255,255,255,.03);
+      padding:14px;
+      display:grid;
+      place-items:center;
+    }
+    .tilt{width:100%; height:320px; max-width:420px; perspective:1200px; outline:none;}
+    .tiltInner{
+      width:100%; height:100%;
+      border-radius:var(--r2);
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(420px 260px at 30% 20%, rgba(110,231,255,.16), transparent 60%),
+        radial-gradient(420px 260px at 80% 30%, rgba(167,139,250,.14), transparent 60%),
+        radial-gradient(420px 280px at 50% 120%, rgba(52,211,153,.12), transparent 60%),
+        rgba(255,255,255,.03);
+      box-shadow:0 18px 40px rgba(0,0,0,.45);
+      transform-style:preserve-3d;
+      transition:transform 120ms ease;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      text-align:center;
+      padding:18px;
+      font-weight:900;
+    }
+    .hint{margin-top:10px; color:var(--muted2); font-size:12px; text-align:center;}
+    .chipBox{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--r);
+      padding:12px;
+      background:rgba(255,255,255,.03);
+      margin-bottom:12px;
+    }
+    .chipBox h4{margin:0 0 8px; font-size:13px;}
+    .chips{display:flex; flex-wrap:wrap; gap:8px;}
+    .chip{padding:7px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:var(--muted); font-size:12px;}
+    .buyRow{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-top:1px solid rgba(255,255,255,.10); padding-top:12px;}
+    .qty{display:flex; align-items:center; gap:8px;}
+    .qty button{width:36px;height:36px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;}
+    .footer{border-top:1px solid rgba(255,255,255,.10); padding:18px 0; margin-top:10px;}
+    .footerRow{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;}
+
+    @media (max-width:980px){
+      nav{display:none}
+      .heroGrid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .modalGrid{grid-template-columns:1fr}
+      .input{min-width:100%}
+      .head{flex-direction:column; align-items:flex-start}
+      .controls{width:100%; justify-content:flex-start}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">✨ Fresh batches every week • Luxuriate your health • Free delivery on orders above ₹699*</div>
+
+  <header>
+    <div class="container headerRow">
+      <a class="brand" href="#top">
+        <div class="logo">T</div>
+        <div>
+          <div class="brandName">Thoorigai Product</div>
+          <div class="tagline">Luxuriate your health. Carry your health.</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="actions">
+        <button class="iconBtn" id="openCart">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container heroGrid">
+        <div>
+          <h1>Health that feels premium — <span class="glow">every sip, every bite</span>.</h1>
+          <p class="sub">
+            Mixes, millet brownies, and millet juices — a glossy ordering experience you can deploy on GitHub Pages.
+          </p>
+          <div class="cta">
+            <a class="btn btnPrimary" href="#shop">Order Now</a>
+            <a class="btn" href="#about">Our Story</a>
+          </div>
+          <div class="trust">
+            <div class="pillCard">🌾 Millet-first recipes</div>
+            <div class="pillCard">🍫 Guilt-free brownie options</div>
+            <div class="pillCard">🚚 Fast local delivery (demo)</div>
+          </div>
+        </div>
+
+        <div class="heroCard">
+          <div class="heroCardTitle">Today’s Top Picks</div>
+          <div class="heroCardBig">Mixes • Brownies • Juices</div>
+          <div class="muted">Tap any product → 3D rotate preview → Add to cart → Checkout (demo)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="container">
+        <div class="head">
+          <div>
+            <h2>Shop Thoorigai</h2>
+            <p class="desc">Click any product card to open the 3D preview + details.</p>
+          </div>
+          <div class="controls">
+            <input class="input" id="q" placeholder="Search: ragi, brownie, juice..." />
+            <select class="input" id="cat">
+              <option value="all">All</option>
+              <option value="mix">Healthy Mixes</option>
+              <option value="brownie">Millet Brownies</option>
+              <option value="juice">Millet Juices</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section soft">
+      <div class="container">
+        <h2>Our Story</h2>
+        <p class="desc">
+          Thoorigai Product started with one idea: make everyday health feel luxurious, not complicated.
+          This is a clean demo store UI you can extend into a real business later.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside class="cart" id="cart">
+    <div class="cartHead">
+      <div>
+        <div class="cartTitle">Your Cart</div>
+        <div class="muted" id="mini">0 items</div>
+      </div>
+      <button class="iconBtn" id="closeCart">✕</button>
+    </div>
+    <div class="cartBody" id="cartItems"></div>
+    <div class="cartFoot">
+      <div class="row"><span class="muted">Subtotal</span><b id="sub">₹0</b></div>
+      <div class="row"><span class="muted">Delivery</span><b id="del">₹0</b></div>
+      <div class="row totalRow"><span>Total</span><b id="tot">₹0</b></div>
+      <button class="btn btnPrimary" id="checkout" style="width:100%; margin-top:10px;">Proceed to Checkout (Demo)</button>
+      <div class="tiny muted" style="margin-top:8px;">This is a UI demo. You can integrate real payment later.</div>
+    </div>
+  </aside>
+
+  <!-- Product Modal -->
+  <div class="modal" id="modal">
+    <div class="overlay" id="mClose"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div>
+          <div class="modalTitle" id="mTitle">Product</div>
+          <div class="muted tiny" id="mCat">Category</div>
+        </div>
+        <button class="iconBtn" id="mX">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="modalGrid">
+          <div class="stage">
+            <div class="tilt" id="tilt" tabindex="0">
+              <div class="tiltInner" id="tiltInner">3D Preview</div>
+            </div>
+            <div class="hint">Move cursor/touch to rotate • Click to reset</div>
+          </div>
+
+          <div>
+            <p class="muted" id="mDesc"></p>
+
+            <div class="chipBox">
+              <h4>Benefits</h4>
+              <div class="chips" id="mBen"></div>
+            </div>
+
+            <div class="chipBox">
+              <h4>Who it’s for</h4>
+              <div class="chips" id="mFor"></div>
+            </div>
+
+            <div class="buyRow">
+              <div>
+                <div class="price" id="mPrice">₹0</div>
+                <div class="tiny muted" id="mUnit">Pack</div>
+              </div>
+              <div class="qty">
+                <button id="minus">−</button>
+                <b id="qty">1</b>
+                <button id="plus">+</button>
+              </div>
+              <button class="btn btnPrimary" id="add">Add to Cart</button>
+            </div>
+
+            <div class="chipBox" style="margin-top:12px;">
+              <h4>Customers say</h4>
+              <div class="muted" id="mQuote"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footerRow">
+      <div><b>Thoorigai Product</b> <span class="muted">• Luxuriate your health. Carry your health.</span></div>
+      <div class="tiny muted">© <span id="y"></span> • Demo Store UI</div>
+    </div>
+  </footer>
+
+  <script>
+    const ₹ = n => "₹" + Math.round(n);
+
+    const products = [
+      {id:"ragi", name:"Ragi Health Mix", cat:"mix", kicker:"Healthy Mixes", price:179, unit:"250g pack",
+        desc:"Comforting drink mix for everyday routine. Easy prep and smooth taste.",
+        benefits:["Daily energy","Filling breakfast","Millet-first"],
+        forWhom:["Students","Professionals","Families"],
+        quote:"Tastes clean and perfect for busy mornings."},
+
+      {id:"milletmix", name:"Millet Mix Classic", cat:"mix", kicker:"Healthy Mixes", price:199, unit:"250g pack",
+        desc:"Balanced millet blend for routine health and consistent taste.",
+        benefits:["Routine-friendly","Balanced taste","Quick prep"],
+        forWhom:["Office goers","Home makers","Seniors"],
+        quote:"I stopped skipping breakfast after this."},
+
+      {id:"brownie", name:"Millet Brownie (Classic)", cat:"brownie", kicker:"Millet Brownies", price:149, unit:"1 piece",
+        desc:"Indulgent feel, mindful vibe — a brownie for modern snack routine.",
+        benefits:["Snack-friendly","Guilt-free vibe","Great with tea"],
+        forWhom:["Chocolate lovers","Office breaks","Evening snackers"],
+        quote:"Soft, rich, and not too heavy."},
+
+      {id:"cake", name:"Millet Cake Slice", cat:"brownie", kicker:"Millet Bakes", price:169, unit:"1 slice",
+        desc:"Soft cake slice with premium bite. Great for travel or evening snack.",
+        benefits:["Soft texture","Premium snack","Anytime bite"],
+        forWhom:["Kids","Families","Travel snack"],
+        quote:"Perfect with tea!"},
+
+      {id:"juice", name:"Millet Juice (Seasonal)", cat:"juice", kicker:"Millet Juices", price:99, unit:"250ml bottle",
+        desc:"Refreshing seasonal millet drink — light, hydrating and smooth.",
+        benefits:["Refreshing","Hydrating","Light taste"],
+        forWhom:["All ages","Summer routine","After-work refresh"],
+        quote:"Super refreshing and light taste."}
+    ];
+
+    const state = { cart:{}, modal:null, qty:1 };
+
+    const $ = (id)=>document.getElementById(id);
+
+    function render(){
+      const q = ($("q").value||"").toLowerCase().trim();
+      const cat = $("cat").value;
+
+      const list = products.filter(p=>{
+        const okQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        const okC = (cat==="all") || (p.cat===cat);
+        return okQ && okC;
+      });
+
+      $("grid").innerHTML = list.map(p=>`
+        <div class="card">
+          <div class="media">
+            <div class="product3d" data-open="${p.id}">
+              <div class="pKicker">${p.kicker}</div>
+              <div class="pName">${p.name}</div>
+              <div class="muted" style="margin-top:8px;">Tap for 3D preview</div>
+            </div>
+          </div>
+          <div class="body">
+            <div class="muted">${p.desc}</div>
+            <div class="row" style="margin-top:12px;">
+              <div>
+                <div class="price">${₹(p.price)}</div>
+                <div class="tiny">${p.unit}</div>
+              </div>
+              <button class="btn btnPrimary" data-add="${p.id}">Add</button>
+            </div>
+            <div class="tagRow">${p.benefits.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-open]").forEach(x=>x.onclick=()=>openModal(x.dataset.open));
+      document.querySelectorAll("[data-add]").forEach(x=>x.onclick=()=>addToCart(x.dataset.add, 1));
+    }
+
+    function items(){
+      return Object.entries(state.cart).map(([id,qty])=>{
+        const p = products.find(x=>x.id===id);
+        return {...p, qty, line:p.price*qty};
+      });
+    }
+
+    function delivery(sub){
+      if(sub===0) return 0;
+      return sub>=699 ? 0 : 40;
+    }
+
+    function syncCart(){
+      const it = items();
+      const count = it.reduce((a,b)=>a+b.qty,0);
+      const sub = it.reduce((a,b)=>a+b.line,0);
+      const del = delivery(sub);
+      const tot = sub + del;
+
+      $("cartCount").textContent = count;
+      $("mini").textContent = count + " item" + (count===1?"":"s");
+      $("sub").textContent = ₹(sub);
+      $("del").textContent = ₹(del);
+      $("tot").textContent = ₹(tot);
+
+      $("cartItems").innerHTML = it.length ? it.map(i=>`
+        <div class="cartItem">
+          <div class="cartItemTop">
+            <div>
+              <div class="cartItemName">${i.name}</div>
+              <div class="cartItemMeta">${₹(i.price)} • ${i.unit}</div>
+            </div>
+            <button class="iconBtn" data-rem="${i.id}">Remove</button>
+          </div>
+          <div class="qtyRow">
+            <div class="qtyInline">
+              <button data-dec="${i.id}">−</button>
+              <b>${i.qty}</b>
+              <button data-inc="${i.id}">+</button>
+            </div>
+            <b>${₹(i.line)}</b>
+          </div>
+        </div>
+      `).join("") : `<p class="muted">Your cart is empty. Add something healthy ✨</p>`;
+
+      document.querySelectorAll("[data-rem]").forEach(b=>b.onclick=()=>{ delete state.cart[b.dataset.rem]; syncCart(); });
+      document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{
+        const id=b.dataset.dec; state.cart[id]=(state.cart[id]||0)-1; if(state.cart[id]<=0) delete state.cart[id]; syncCart();
+      });
+      document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{
+        const id=b.dataset.inc; state.cart[id]=(state.cart[id]||0)+1; syncCart();
+      });
+    }
+
+    function addToCart(id, qty){
+      state.cart[id] = (state.cart[id]||0) + qty;
+      syncCart();
+      openCart();
+    }
+
+    function openCart(){ $("cart").classList.add("open"); }
+    function closeCart(){ $("cart").classList.remove("open"); }
+
+    function openModal(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      state.modal = p;
+      state.qty = 1;
+      $("qty").textContent = "1";
+      $("mTitle").textContent = p.name;
+      $("mCat").textContent = p.kicker;
+      $("mDesc").textContent = p.desc;
+      $("mPrice").textContent = ₹(p.price);
+      $("mUnit").textContent = p.unit;
+      $("mQuote").textContent = "“" + p.quote + "”";
+      $("mBen").innerHTML = p.benefits.map(x=>`<span class="chip">${x}</span>`).join("");
+      $("mFor").innerHTML = p.forWhom.map(x=>`<span class="chip">${x}</span>`).join("");
+      $("tiltInner").textContent = p.name;
+      $("modal").classList.add("open");
+      setTilt(0,0);
+    }
+    function closeModal(){ $("modal").classList.remove("open"); state.modal=null; }
+
+    function setTilt(rx, ry){
+      $("tiltInner").style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+
+    function bindTilt(){
+      const tilt = $("tilt");
+      let active = false;
+
+      const move = (cx, cy)=>{
+        const r = tilt.getBoundingClientRect();
+        const x = (cx - r.left) / r.width;
+        const y = (cy - r.top) / r.height;
+        const ry = (x - 0.5) * 22;
+        const rx = (0.5 - y) * 18;
+        setTilt(rx, ry);
+      };
+
+      tilt.addEventListener("mouseenter", ()=>active=true);
+      tilt.addEventListener("mouseleave", ()=>{active=false; setTilt(0,0);});
+      tilt.addEventListener("mousemove", e=>{ if(active) move(e.clientX, e.clientY); });
+
+      tilt.addEventListener("touchstart", ()=>active=true, {passive:true});
+      tilt.addEventListener("touchmove", e=>{ if(active){ const t=e.touches[0]; move(t.clientX, t.clientY);} }, {passive:true});
+      tilt.addEventListener("touchend", ()=>{active=false; setTilt(0,0);}, {passive:true});
+
+      tilt.addEventListener("click", ()=>setTilt(0,0));
+    }
+
+    // Events
+    $("openCart").onclick=openCart;
+    $("closeCart").onclick=closeCart;
+    $("checkout").onclick=()=>alert("Checkout demo: connect to payment gateway later (Razorpay/UPI etc.)");
+    $("mClose").onclick=closeModal;
+    $("mX").onclick=closeModal;
+
+    $("plus").onclick=()=>{ state.qty=Math.min(99,state.qty+1); $("qty").textContent=state.qty; };
+    $("minus").onclick=()=>{ state.qty=Math.max(1,state.qty-1); $("qty").textContent=state.qty; };
+    $("add").onclick=()=>{ if(state.modal) addToCart(state.modal.id, state.qty); closeModal(); };
+
+    $("q").oninput=render;
+    $("cat").onchange=render;
+
+    window.addEventListener("keydown", e=>{
+      if(e.key==="Escape"){ closeCart(); closeModal(); }
+    });
+
+    // Init
+    $("y").textContent = new Date().getFullYear();
+    render();
+    syncCart();
+    bindTilt();
+  </script>
+</body>
+</html>
