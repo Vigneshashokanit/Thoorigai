@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thoorigai Product | Luxuriate your health. Carry your health.</title>
+  <meta name="description" content="Order Thoorigai healthy mixes, millet brownies, millet cakes and millet juices. Glossy, mobile-friendly store with cart and checkout." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Top Announcement -->
+  <div class="announcement">
+    ✨ Fresh batches every week • No need to memorize health — just carry it • Free delivery on orders above ₹699*
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Thoorigai Product Home">
+        <img src="assets/logo.svg" alt="Thoorigai Product Logo" class="brand__logo" />
+        <div class="brand__text">
+          <div class="brand__name">Thoorigai Product</div>
+          <div class="brand__tagline">Luxuriate your health. Carry your health.</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#shop">Shop</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#how">How to Order</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="iconBtn" id="openSearch" title="Search products" aria-label="Search">
+          🔎
+        </button>
+        <button class="cartBtn" id="openCart" aria-label="Open cart">
+          🛒 <span id="cartCount" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Health that feels premium — <span class="glow">every sip, every bite</span>.
+          </h1>
+          <p class="hero__subtitle">
+            Thoorigai Product brings together traditional grains and modern taste.
+            Choose from <b>Ragi & Millet mixes</b>, <b>Millet brownies</b>, and <b>millet juices</b> —
+            designed for everyday energy and balanced lifestyle.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#shop">Order Now</a>
+            <a class="btn btn--ghost" href="#benefits">See Benefits</a>
+          </div>
+
+          <div class="trustRow">
+            <div class="trustCard">🌾 Millet-first recipes</div>
+            <div class="trustCard">🍫 Guilt-free brownie options</div>
+            <div class="trustCard">🧾 Clear ingredients & guidance</div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <img src="assets/hero-banner.svg" alt="Healthy mixes and millet brownies banner" class="hero__img" />
+          <div class="hero__floating">
+            <div class="pill">⭐ 4.8/5 Customer Love</div>
+            <div class="pill">🚚 Fast local delivery*</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">Shop Thoorigai</h2>
+            <p class="section__desc">
+              Tap a product card to see a <b>3D preview</b>, ingredients, who it’s for, and benefits.
+            </p>
+          </div>
+
+          <div class="controls">
+            <input id="searchInput" class="input" placeholder="Search: ragi, brownie, juice..." aria-label="Search products" />
+            <select id="categorySelect" class="input" aria-label="Filter category">
+              <option value="all">All</option>
+              <option value="mix">Healthy Mixes</option>
+              <option value="brownie">Millet Brownies</option>
+              <option value="juice">Millet Juices</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="section section--soft">
+      <div class="container">
+        <h2 class="section__title">Who can take Thoorigai?</h2>
+        <p class="section__desc">
+          We keep it simple: choose based on your lifestyle. (Always consult a doctor for medical conditions.)
+        </p>
+
+        <div class="benefits">
+          <div class="benefitCard">
+            <h3>Students & Busy Professionals</h3>
+            <p>Quick breakfast mixes and smart snacks to stay active and focused.</p>
+            <ul>
+              <li>Time-saving options</li>
+              <li>Supports daily energy</li>
+              <li>Balanced taste + nutrition</li>
+            </ul>
+          </div>
+
+          <div class="benefitCard">
+            <h3>Fitness & Wellness Focused</h3>
+            <p>Millet-based choices that fit into mindful eating routines.</p>
+            <ul>
+              <li>Millets as core grain</li>
+              <li>Portion-friendly snack items</li>
+              <li>Great for routine consistency</li>
+            </ul>
+          </div>
+
+          <div class="benefitCard">
+            <h3>Families & Seniors</h3>
+            <p>Comforting mixes and gentle options crafted with familiar ingredients.</p>
+            <ul>
+              <li>Traditional grains</li>
+              <li>Easy-to-prepare drinks</li>
+              <li>Everyday-friendly taste</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">Customer Reviews</h2>
+            <p class="section__desc">Real feedback that helps new customers order confidently.</p>
+          </div>
+          <div class="controls">
+            <button class="btn btn--ghost" id="prevReview" aria-label="Previous review">←</button>
+            <button class="btn btn--ghost" id="nextReview" aria-label="Next review">→</button>
+          </div>
+        </div>
+
+        <div class="reviewWrap">
+          <div id="reviewCard" class="reviewCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Order -->
+    <section id="how" class="section section--soft">
+      <div class="container">
+        <h2 class="section__title">How to Order</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div>
+              <h3>Select</h3>
+              <p>Browse mixes, brownies, and juices. Tap any product for 3D preview & details.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div>
+              <h3>Add to Cart</h3>
+              <p>Choose quantity and add multiple products. Cart stays visible on the right (desktop).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div>
+              <h3>Checkout</h3>
+              <p>Enter your delivery details and choose Google Pay/UPI or Cash on Delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container about">
+        <div>
+          <h2 class="section__title">Our Story</h2>
+          <p class="section__desc">
+            Thoorigai Product started with a simple idea: make everyday health feel luxurious, not complicated.
+            We focus on millet-friendly recipes, clean taste, and consistent quality — so you can carry your health
+            wherever you go.
+          </p>
+
+          <div class="about__cards">
+            <div class="miniCard">
+              <h3>Our Promise</h3>
+              <p>Quality ingredients • Clean experience • Honest guidance.</p>
+            </div>
+            <div class="miniCard">
+              <h3>Made for Routine</h3>
+              <p>Daily mixes and snack options that fit real life.</p>
+            </div>
+            <div class="miniCard">
+              <h3>Customer First</h3>
+              <p>We improve based on your feedback — always.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contactCard" id="contact">
+          <h3>Order Support</h3>
+          <p class="muted">
+            Add items to cart and proceed to checkout. You can customize delivery instructions there.
+          </p>
+          <div class="contactHints">
+            <div>⏱ Delivery: 1–3 days (example)</div>
+            <div>📍 Coverage: Your local area (example)</div>
+            <div>💳 Payments: UPI / Google Pay / COD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right-side Cart (Desktop) -->
+  <aside class="cartPanel" id="cartPanel" aria-label="Shopping cart">
+    <div class="cartPanel__head">
+      <div>
+        <div class="cartPanel__title">Your Cart</div>
+        <div class="muted" id="cartMiniSummary">0 items</div>
+      </div>
+      <button class="iconBtn" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cartPanel__body" id="cartItems"></div>
+
+    <div class="cartPanel__footer">
+      <div class="row">
+        <span class="muted">Subtotal</span>
+        <b id="cartSubtotal">₹0</b>
+      </div>
+      <div class="row">
+        <span class="muted">Delivery</span>
+        <b id="cartDelivery">₹0</b>
+      </div>
+      <div class="row row--total">
+        <span>Total</span>
+        <b id="cartTotal">₹0</b>
+      </div>
+      <button class="btn btn--primary btn--full" id="goCheckout">Proceed to Checkout</button>
+      <div class="muted tiny">
+        *Delivery charges are examples. You can modify logic in <code>app.js</code>.
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Bottom Cart Bar -->
+  <div class="mobileCartBar" id="mobileCartBar">
+    <button class="btn btn--primary btn--full" id="mobileOpenCart">
+      🛒 View Cart • <span id="mobileCartTotal">₹0</span>
+    </button>
+  </div>
+
+  <!-- Product Modal (3D preview + details) -->
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-label="Product details">
+    <div class="modal__overlay" data-close="true"></div>
+    <div class="modal__card">
+      <div class="modal__head">
+        <div>
+          <div class="modal__title" id="modalTitle">Product</div>
+          <div class="muted" id="modalCategory">Category</div>
+        </div>
+        <button class="iconBtn" id="closeModal" aria-label="Close product details">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__grid">
+          <!-- 3D stage -->
+          <div class="stage">
+            <div class="tilt" id="tiltCard" tabindex="0" aria-label="3D product preview">
+              <div class="tilt__inner">
+                <img id="modalImage" src="" alt="Product image" />
+              </div>
+              <div class="stage__hint">Drag / move cursor to rotate • Tap to flip</div>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="details">
+            <p id="modalDesc" class="details__desc"></p>
+
+            <div class="details__cols">
+              <div class="chipBox">
+                <h4>Benefits</h4>
+                <div id="modalBenefits" class="chips"></div>
+              </div>
+              <div class="chipBox">
+                <h4>Who it’s for</h4>
+                <div id="modalFor" class="chips"></div>
+              </div>
+            </div>
+
+            <div class="details__cols">
+              <div class="chipBox">
+                <h4>Ingredients (example)</h4>
+                <ul id="modalIngredients" class="bullets"></ul>
+              </div>
+              <div class="chipBox">
+                <h4>How to consume</h4>
+                <ul id="modalHow" class="bullets"></ul>
+              </div>
+            </div>
+
+            <div class="details__buy">
+              <div>
+                <div class="price" id="modalPrice">₹0</div>
+                <div class="muted tiny" id="modalUnit">Pack info</div>
+              </div>
+              <div class="qty">
+                <button class="qty__btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                <span id="qtyValue" class="qty__value">1</span>
+                <button class="qty__btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+              </div>
+              <button class="btn btn--primary" id="modalAddToCart">Add to Cart</button>
+            </div>
+
+            <div class="details__miniReview">
+              <b>Customers say:</b> <span id="modalQuote" class="muted"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-label="Checkout">
+    <div class="modal__overlay" data-close="true"></div>
+    <div class="modal__card modal__card--wide">
+      <div class="modal__head">
+        <div>
+          <div class="modal__title">Checkout</div>
+          <div class="muted">Enter delivery details and choose payment</div>
+        </div>
+        <button class="iconBtn" id="closeCheckout" aria-label="Close checkout">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="checkoutGrid">
+          <form id="checkoutForm" class="checkoutForm">
+            <div class="fieldRow">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input class="input" id="name" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input class="input" id="phone" required placeholder="10-digit mobile" inputmode="numeric" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">Delivery Address</label>
+              <textarea class="input" id="address" rows="3" required placeholder="House/Flat, Street, Area, City, Pincode"></textarea>
+            </div>
+
+            <div class="fieldRow">
+              <div class="field">
+                <label for="city">City</label>
+                <input class="input" id="city" placeholder="Chennai" />
+              </div>
+              <div class="field">
+                <label for="pincode">Pincode</label>
+                <input class="input" id="pincode" placeholder="6000xx" inputmode="numeric" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Delivery Instructions (optional)</label>
+              <input class="input" id="notes" placeholder="Call before delivery / Leave at door / etc." />
+            </div>
+
+            <div class="field">
+              <label>Payment Method</label>
+              <div class="payOptions">
+                <label class="payOpt">
+                  <input type="radio" name="pay" value="upi" checked />
+                  <div>
+                    <b>Google Pay / UPI</b>
+                    <div class="muted tiny">Pay using UPI (example UI – you can integrate real payment later)</div>
+                  </div>
+                </label>
+                <label class="payOpt">
+                  <input type="radio" name="pay" value="cod" />
+                  <div>
+                    <b>Cash on Delivery</b>
+                    <div class="muted tiny">Pay when you receive the order</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn--primary btn--full" type="submit">
+              Place Order (Demo)
+            </button>
+            <div class="muted tiny">
+              This is a front-end demo. On submit, we generate an order summary. For real payments, integrate a gateway later.
+            </div>
+          </form>
+
+          <div class="summaryCard">
+            <h3>Order Summary</h3>
+            <div id="summaryItems" class="summaryItems"></div>
+            <div class="row">
+              <span class="muted">Subtotal</span><b id="sumSubtotal">₹0</b>
+            </div>
+            <div class="row">
+              <span class="muted">Delivery</span><b id="sumDelivery">₹0</b>
+            </div>
+            <div class="row row--total">
+              <span>Total</span><b id="sumTotal">₹0</b>
+            </div>
+            <div class="miniNote">
+              Tip: Replace prices and products in <code>app.js</code> anytime.
+            </div>
+          </div>
+        </div>
+
+        <div id="orderResult" class="orderResult" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <b>Thoorigai Product</b>
+        <div class="muted">Luxuriate your health. Carry your health.</div>
+      </div>
+      <div class="muted tiny">
+        © <span id="year"></span> Thoorigai Product • Built for GitHub Pages
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
